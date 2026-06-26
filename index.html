@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Întrebare importantă</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #ffe6f0;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      text-align: center;
+      background: white;
+      padding: 35px 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      width: 85%;
+      max-width: 420px;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      font-size: 28px;
+    }
+
+    button {
+      font-size: 22px;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: #4caf50;
+      color: white;
+      margin-right: 15px;
+    }
+
+    #no {
+      background: #f44336;
+      color: white;
+      position: fixed;
+      left: 55%;
+      top: 55%;
+      touch-action: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Ne vedem azi?</h1>
+    <button id="yes">Da</button>
+    <button id="no">Nu</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+
+    function moveNoButton() {
+      const padding = 20;
+      const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+      const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+      const x = Math.random() * (maxX - padding) + padding;
+      const y = Math.random() * (maxY - padding) + padding;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("touchstart", function(e) {
+      e.preventDefault();
+      moveNoButton();
+    });
+    noBtn.addEventListener("pointerdown", function(e) {
+      e.preventDefault();
+      moveNoButton();
+    });
+    noBtn.addEventListener("click", function(e) {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    yesBtn.addEventListener("click", () => {
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          font-family:Arial;
+          background:#ffe6f0;
+          text-align:center;
+          padding:20px;
+        ">
+          <h1>Perfect, ne vedem azi ❤️</h1>
+        </div>
+      `;
+    });
+
+    setTimeout(moveNoButton, 300);
+  </script>
+</body>
+</html>
